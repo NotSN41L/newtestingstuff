@@ -1,0 +1,459 @@
+/* Roblox home look for the launcher.
+ *
+ * Replaces the site's light host.css defaults with the layout in the reference:
+ * white page, top strip with Charts / Marketplace / Create / Robux + search +
+ * Download, left rail with the account card and nav, a large "Home" heading and a
+ * four-up row of game cards. Pairs with ui/skin.js, which adds the chrome the
+ * launcher's own markup does not have (top links, Download, side user card, title).
+ */
+
+@font-face {
+  font-family: "Builder Sans";
+  src: url("fonts/builder-sans-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Builder Sans";
+  src: url("fonts/builder-sans-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Builder Sans";
+  src: url("fonts/builder-sans-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+.home {
+  /* host.js writes --ui-font inline from its Settings picker; !important is what
+     makes this face hold. Remove it to let the picker win again. */
+  --ui-font: "Builder Sans", "Gotham", "Segoe UI", system-ui, sans-serif !important;
+  --accent: #335fff;
+  --accent-hover: #2549d8;
+  --accent-soft: #eef1ff;
+  --page: #ffffff;
+  --ink: #1b1b1f;
+  --muted: #5c6270;
+  --pill: #f2f4f7;
+  --pill-hover: #e8ebf0;
+  --line: #e3e5e8;
+  color-scheme: light;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 15px;
+}
+
+/* ---- top strip ------------------------------------------------------------ */
+
+.home .top {
+  height: 48px;
+  padding: 0 12px;
+  gap: 4px;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+  justify-content: flex-start;
+}
+
+.home .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  color: var(--ink);
+  font-family: Gotham, var(--ui-font);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+}
+.home .brand .brand-mark { width: 26px; height: 26px; }
+.home .brand span { line-height: 1; }
+
+.home .top-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: auto;
+}
+.home .top-link {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home .top-link:hover { background: var(--pill); text-decoration: none; }
+
+.home .search {
+  flex: 0 1 460px;
+  min-width: 180px;
+  height: 36px;
+  margin: 0 auto;
+  background: var(--page);
+  border: 1px solid #c9ccd3;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.home .search:focus-within { border-color: #335fff; box-shadow: 0 0 0 1px #335fff; }
+
+.home #home-search {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  padding: 0 32px 0 34px;
+}
+.home #home-search::placeholder { color: #6b7280; }
+.home .search-icon { color: #6b7280; }
+.home .search-clear { color: var(--muted); }
+
+.home .currency-balance {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.home .settings-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+}
+.home .settings-button span { display: none; }
+.home .settings-button:hover { background: var(--pill); }
+
+.home .account-button {
+  height: 36px;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.home .account-button:hover { background: var(--pill); }
+
+.home .download-button {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin-left: 6px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home .download-button:hover { background: var(--accent-hover); text-decoration: none; }
+
+/* ---- left rail ------------------------------------------------------------ */
+
+.home .workspace { grid-template-columns: 232px minmax(0, 1fr); gap: 0; }
+
+.home .sidebar {
+  top: 48px;
+  height: calc(100vh - 48px);
+  padding: 8px;
+  background: var(--page);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.home .side-user {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 12px;
+  margin-bottom: 4px;
+}
+.home .side-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #dfe4ec, #c3c9d4);
+  border: 1px solid var(--line);
+}
+.home .side-username {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home .side-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home .site-nav { gap: 2px; }
+
+.home .nav-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.home .nav-button i { width: 22px; font-size: 18px; text-align: center; color: var(--ink); }
+.home .nav-button:hover { background: var(--pill); }
+.home .nav-button.active { background: var(--pill); }
+.home .nav-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---- feed ----------------------------------------------------------------- */
+
+.home .feed {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0;
+  padding: 20px 24px 64px;
+  background: var(--page);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  column-gap: 28px;
+  align-items: start;
+}
+
+.home .feed > .page-title { grid-column: 1 / -1; }
+.home .feed > .feed-status { grid-column: 1; grid-row: 2; }
+.home .feed > .feed-body { grid-column: 1; grid-row: 3; min-width: 0; }
+.home .feed > .home-rail { grid-column: 2; grid-row: 2 / 4; position: sticky; top: 64px; }
+
+/* right column */
+.home .rail-card {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+}
+.home .rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.home .rail-head h2 {
+  margin: 0;
+  font-family: Gotham, var(--ui-font);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.home .rail-range { color: var(--muted); font-size: 13px; font-weight: 500; }
+.home .rail-empty { margin: 0; color: var(--muted); font-size: 14px; }
+.home .rail-text { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.home .rail-button {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pill);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home .rail-button:hover { background: var(--pill-hover); text-decoration: none; }
+
+.home .nav-external { color: var(--ink); text-decoration: none; }
+.home .nav-external:hover { text-decoration: none; }
+
+.home .page-title {
+  margin: 0 0 18px;
+  font-family: Gotham, var(--ui-font);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.home .row { margin-bottom: 28px; }
+
+.home .row > h2,
+.home .online-friends-header,
+.home .results-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: Gotham, var(--ui-font);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Four-up rows of 16:9 cards, like the reference, instead of a 150px scroller. */
+.home .cards {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: auto;
+  gap: 20px;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.home .game { display: grid; gap: 6px; border-radius: 8px; }
+.home .game .art {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--pill);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.home .game .art img,
+.home .game .art video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home .game:hover .art { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 24, 40, 0.16); }
+
+.home .game .name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home .game .meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.home .game .game-badge {
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.home .feed-status,
+.home .game-badges-status,
+.home .load-more {
+  color: var(--muted);
+  font-size: 15px;
+}
+.home .load-more {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page);
+  font-weight: 600;
+}
+.home .load-more:hover { background: var(--pill); }
+
+/* ---- dialogs, menus ------------------------------------------------------- */
+
+.home dialog,
+.home .game-dialog,
+.home .settings-dialog,
+.home .group-dialog {
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(15, 20, 35, 0.22);
+}
+.home .game-dialog::backdrop,
+.home .settings-dialog::backdrop,
+.home .group-dialog::backdrop { background: rgba(18, 22, 33, 0.45); }
+
+.home .account-menu,
+.home .search-suggestions {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(15, 20, 35, 0.18);
+}
+.home .account-menu-action,
+.home .saved-account { border-radius: 8px; }
+.home .account-menu-action:hover,
+.home .saved-account:hover:not(:disabled),
+.home .search-suggestion:hover { background: var(--pill); }
+
+.home .session-panel,
+.home .online-friends {
+  background: var(--pill);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.home .account-menu-title,
+.home .account-menu-note,
+.home .account-menu-status { color: var(--muted); }
+
+/* ---- loading overlay ------------------------------------------------------ */
+
+#loading-overlay { background: #191b1d; }
+#loading-overlay #status { color: #c9ced8; font-family: "Builder Sans", system-ui, sans-serif; }
+
+/* ---- scrollbars ----------------------------------------------------------- */
+
+.home ::-webkit-scrollbar { width: 10px; height: 10px; }
+.home ::-webkit-scrollbar-track { background: transparent; }
+.home ::-webkit-scrollbar-thumb { background: #cfd4dc; border-radius: 6px; }
+.home ::-webkit-scrollbar-thumb:hover { background: #b6bcc7; }
+
+/* Compact widths: the rail folds away like the real site. */
+@media (max-width: 900px) {
+  .home .workspace { grid-template-columns: 1fr; }
+  .home .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .home .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .top-links { display: none; }
+}
