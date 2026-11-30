@@ -121,7 +121,7 @@ if (typeof window === 'undefined') {
             return;
         }
 
-        n.serviceWorker.register(window.document.currentScript.src).then(
+       n.serviceWorker.register("https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/coi-serviceworker.js").then(
             (registration) => {
                 !coi.quiet && console.log("COOP/COEP Service Worker registered", registration.scope);
 
