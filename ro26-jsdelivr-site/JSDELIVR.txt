@@ -1,0 +1,37 @@
+ro26 on jsDelivr
+================
+
+These files are already built. jsDelivr serves a repository exactly as it is, with no
+build step, so upload them unchanged to the root of a branch (simplest: a new branch
+called "jsdelivr" holding only this folder's contents).
+
+Open, and share, this one URL:
+
+  https://cdn.jsdelivr.net/gh/<your-user>/<your-repo>@<branch>/start.svg
+
+start.svg is the way in. jsDelivr answers every .html file with text/plain, so opening
+index.html directly shows the page's source; start.svg installs the service worker --
+which puts the HTML type back and maps /player/ to /player/index.html -- and then opens
+the app. Chrome or Edge, and service workers have to be allowed.
+
+The engine is not in this folder. player/engine.json says "cdn", and the player's
+service worker streams it from setup.rbxcdn.com; jsDelivr would refuse the 100 MB wasm
+(the hosted build splits it into 32 MB parts) anyway.
+
+Settings already in place:
+  Wisp server      wss://w.fowntain.me/connection/
+  Game connection  Automatic (direct, or through the Wisp server if that fails). Pick
+                   "Always through the Wisp server" if Roblox's direct WebTransport is
+                   blocked on your network.
+
+Sign-in: Roblox ties a session to where the request comes from, and requests come from
+the Wisp server -- so that server should be near you. The Cookie method is the most
+reliable one.
+
+Warning: cdn.jsdelivr.net is a shared origin. Every file jsDelivr serves for every
+repository lives there, and it will serve anyone's .svg as a page that runs script, so
+another page on that origin can read this one's storage -- where webblox keeps your
+Roblox session. Treat a webblox on jsDelivr as a demo: use an account you could lose,
+or host the site on GitHub Pages, where the origin is yours.
+
+Nothing here runs on a server you operate. Not affiliated with Roblox Corporation.

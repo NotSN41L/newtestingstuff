@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+	<title>ro26</title>
+	<rect width="640" height="360" fill="#0b0d12" />
+	<g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+		<text x="320" y="170" fill="#e8ecf4" font-size="36" font-weight="600" letter-spacing="0.5">ro26</text>
+		<text id="msg" x="320" y="206" fill="#9aa4b8" font-size="15">Setting up…</text>
+		<text id="detail" x="320" y="234" fill="#f2777a" font-size="13"></text>
+		<text x="320" y="320" fill="#5d6577" font-size="12">Roblox in the browser · not affiliated with Roblox Corporation</text>
+	</g>
+	<script type="application/ecmascript"><![CDATA[
+		// The way in on a host that will not serve HTML as HTML, such as jsDelivr: an SVG file is
+		// served as image/svg+xml, and an SVG opened as a page runs its script. That script
+		// installs the service worker, which can then hand the browser real HTML pages, and opens
+		// the app. On any other host this file is just a second entrance that always works.
+		(async function () {
+			var msg = document.getElementById("msg");
+			var detail = document.getElementById("detail");
+			var app = "./index.html";
+			function fail(text) {
+				msg.textContent = "Can't start ro26 here";
+				detail.textContent = text;
+			}
+			try {
+				if (!window.isSecureContext) throw new Error("open this page over https, not http");
+				if (!("serviceWorker" in navigator)) throw new Error("this browser has no service workers (private windows turn them off); use Chrome or Edge");
+				if (navigator.serviceWorker.controller) {
+					location.replace(app);
+					return;
+				}
+				msg.textContent = "Installing the service worker…";
+				await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+				await Promise.race([
+					navigator.serviceWorker.ready,
+					new Promise(function (_, reject) {
+						setTimeout(function () {
+							reject(new Error("the service worker did not start; reload to try again"));
+						}, 15000);
+					}),
+				]);
+				msg.textContent = "Opening…";
+				location.replace(app);
+			} catch (err) {
+				fail(String((err && err.message) || err));
+			}
+		})();
+	]]></script>
+</svg>
