@@ -1,0 +1,41 @@
+ro26 on jsDelivr
+================
+
+These files are already built. jsDelivr serves a repository exactly as it is, with no
+build step, so upload them unchanged to the root of a branch (simplest: a new branch
+called "jsdelivr" holding only this folder's contents).
+
+Open, and share, this one URL:
+
+  https://cdn.jsdelivr.net/gh/<your-user>/<your-repo>@<branch>/index.svg
+
+index.svg is the page. jsDelivr answers every .html file with text/plain, which shows its
+source, but .svg comes back as image/svg+xml -- and an SVG opened as a page is a real
+document, with the page's own markup as XHTML inside <foreignObject>. Nothing has to be
+installed before it displays. Chrome or Edge.
+
+The service workers come next, started by that page, and they are what makes the player
+work: sw.js puts the HTML type back and maps /player/ to /player/index.html, and
+player/sw.js adds the COOP/COEP headers the Roblox engine needs for its threads.
+
+The engine is not in this folder. player/engine.json says "cdn", and player/sw.js streams
+it from setup.rbxcdn.com; jsDelivr would refuse the 100 MB wasm (the GitHub Pages build
+splits it into 32 MB parts) anyway.
+
+Settings already in place:
+  Wisp server      wss://w.fowntain.me/connection/
+  Game connection  Automatic (direct, or through the Wisp server if that fails). Pick
+                   "Always through the Wisp server" if Roblox's direct WebTransport is
+                   blocked on your network.
+
+Sign-in: Roblox ties a session to where the request comes from, and requests come from
+the Wisp server -- so that server should be near you. The Cookie method is the most
+reliable one.
+
+Warning: cdn.jsdelivr.net is a shared origin. Every file jsDelivr serves for every
+repository lives there, and it will serve anyone's .svg as a page that runs script, so
+another page on that origin can read this one's storage -- where webblox keeps your
+Roblox session. Treat a webblox on jsDelivr as a demo: use an account you could lose,
+or host the site on GitHub Pages, where the origin is yours.
+
+Nothing here runs on a server you operate. Not affiliated with Roblox Corporation.

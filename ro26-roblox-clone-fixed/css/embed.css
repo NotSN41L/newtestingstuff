@@ -1,0 +1,6 @@
+/* browser.html inside the sign-in dialog (?embed=1): only the roblox.com page, no browser chrome. */
+html.embed .browser-bar,
+html.embed .banner { display: none !important; }
+html.embed body { background: #fff; height: 100%; }
+html.embed .browser-page { height: 100%; }
+html.embed .frame-status { background: #232527; color: #bdbebe; }
